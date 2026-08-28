@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TEST FOR UNIT 1, 2, 3 - MID-TERM REVISION (GRADE 7)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #8854C0; --secondary: #00C9A7; --accent-yellow: #FDCB6E; 
+      --accent-pink: #FF85A2; --correct: #00D26A; --wrong: #FF4757; 
+      --text-main: #2d3436; --card-bg: rgba(255, 255, 255, 0.95);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Nunito', sans-serif; }
+    body { min-height: 100vh; background: linear-gradient(-45deg, #8854C0, #00C9A7, #FF85A2, #FDCB6E); background-size: 400% 400%; animation: gradientShift 16s ease infinite; color: var(--text-main); overflow-x: hidden; position: relative; }
+    @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    body::before { content: ""; position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><text x="15" y="30" font-size="22" opacity="0.25">🤝</text><text x="75" y="45" font-size="22" opacity="0.25">🌱</text><text x="25" y="95" font-size="22" opacity="0.25">💖</text><text x="85" y="105" font-size="22" opacity="0.25">🌍</text></svg>'); background-repeat: repeat; mix-blend-mode: overlay; }
+
+    /* HIGHLIGHTER */
+    .highlight-active ::selection { background: #ffeaa7 !important; color: #2d3436 !important; }
+    .highlight-active ::-moz-selection { background: #ffeaa7 !important; color: #2d3436 !important; }
+
+    /* TOP BAR */
+    .top-control-bar { position: sticky; top: 0; z-index: 200; background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(12px); box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); padding: 10px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 3px solid #f1f2f6; }
+    .brand-title h1 { font-size: 1.15rem; font-weight: 900; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; }
+    .nav-tabs { display: flex; gap: 8px; }
+    .tab-btn { background: #f1f2f6; border: 2px solid transparent; padding: 7px 14px; border-radius: 12px; font-weight: 800; font-size: 0.85rem; color: #747d8c; cursor: pointer; transition: all 0.2s; }
+    .tab-btn.active { background: var(--primary); color: #ffffff; box-shadow: 0 4px 10px rgba(136, 84, 192, 0.35); }
+    .tools-wrap { display: flex; align-items: center; gap: 10px; }
+    .timer-display { background: #2f3542; color: #ffffff; padding: 6px 14px; border-radius: 16px; font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 6px; }
+    .timer-display.danger { background: var(--wrong); animation: pulseTimer 1s infinite alternate; }
+    @keyframes pulseTimer { from { transform: scale(1); } to { transform: scale(1.08); } }
+    .btn-action { background: #ffffff; border: 2px solid #dfe4ea; border-radius: 12px; padding: 6px 12px; font-size: 0.85rem; font-weight: 800; color: #2f3542; cursor: pointer; box-shadow: 0 3px 0 #ced6e0; transition: all 0.15s ease; display: inline-flex; align-items: center; gap: 4px; }
+    .btn-action.active-tool { background: var(--accent-yellow); border-color: #f1c40f; box-shadow: 0 3px 0 #d4ac0d; }
+
+    /* LAYOUT */
+    .main-wrapper { position: relative; z-index: 10; max-width: 1550px; margin: 16px auto 50px; padding: 0 16px; }
+    .single-col-layout { max-width: 900px; margin: 0 auto; }
+    .split-screen-layout { display: grid; grid-template-columns: 1.05fr 1.35fr; gap: 20px; height: calc(100vh - 90px); }
+    @media (max-width: 992px) { .split-screen-layout { grid-template-columns: 1fr; height: auto; } }
+    .split-panel { height: 100%; overflow-y: auto; padding-right: 8px; scrollbar-width: thin; scrollbar-color: var(--primary) transparent; }
+    .split-panel::-webkit-scrollbar { width: 7px; } .split-panel::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+    /* CARDS */
+    .card-box { background: var(--card-bg); border-radius: 22px; padding: 22px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); border: 4px solid #ffffff; }
+    .section-banner { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: #ffffff; padding: 16px 22px; border-radius: 18px; margin-bottom: 20px; font-weight: 900; font-size: 1.25rem; display: flex; align-items: center; gap: 10px; box-shadow: 0 6px 15px rgba(0,0,0,0.12); }
+    .passage-paragraph { background: #f8fafc; border-left: 5px solid var(--secondary); border-radius: 12px; padding: 16px; margin-bottom: 20px; line-height: 1.7; font-size: 1.05rem; color: #2f3542; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+    /* QUESTIONS */
+    .q-card { background: var(--card-bg); border-radius: 22px; padding: 22px; margin-bottom: 20px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08); border: 4px solid #ffffff; }
+    .q-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .q-badge { background: var(--primary); color: #ffffff; padding: 4px 12px; border-radius: 10px; font-weight: 900; font-size: 0.85rem; }
+    .q-cat { background: #f1f2f6; color: #57606f; padding: 4px 10px; border-radius: 10px; font-weight: 800; font-size: 0.8rem; }
+    .q-title { font-size: 1.1rem; font-weight: 800; line-height: 1.55; margin-bottom: 16px; color: #2f3542; }
+
+    /* OPTIONS */
+    .options-list { display: flex; flex-direction: column; gap: 10px; }
+    .opt-btn { background: #ffffff; border: 2px solid #e4e7eb; border-radius: 16px; padding: 13px 18px; text-align: left; font-size: 1rem; font-weight: 700; cursor: pointer; box-shadow: 0 4px 0 #dcdde1; transition: transform 0.15s ease, background 0.2s, box-shadow 0.15s; display: flex; align-items: center; gap: 12px; }
+    .opt-btn:hover:not(.locked) { transform: translateY(-2px); border-color: var(--accent-yellow); }
+    .opt-btn.selected { background: #fff9db !important; border-color: #f1c40f !important; box-shadow: 0 4px 0 #d4ac0d !important; }
+    .opt-letter { width: 28px; height: 28px; border-radius: 50%; background: #f1f2f6; color: #57606f; display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 0.85rem; flex-shrink: 0; }
+    .opt-btn.correct-choice { background: var(--correct) !important; border-color: #00b85c !important; box-shadow: 0 4px 0 #008744 !important; color: #ffffff !important; }
+    .opt-btn.correct-choice .opt-letter { background: rgba(255,255,255,0.3); color: #ffffff; }
+    .opt-btn.wrong-choice { background: var(--wrong) !important; border-color: #e84118 !important; box-shadow: 0 4px 0 #c23616 !important; color: #ffffff !important; }
+    .opt-btn.wrong-choice .opt-letter { background: rgba(255,255,255,0.3); color: #ffffff; }
+    .opt-btn.locked { cursor: default; }
+
+    /* INPUTS */
+    .text-input { width: 100%; padding: 16px; border: 2px solid #e4e7eb; border-radius: 14px; font-size: 1.05rem; font-weight: 700; color: #2f3542; outline: none; transition: all 0.2s; box-shadow: inset 0 2px 4px rgba(0,0,0,0.03); }
+    .text-input:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(136, 84, 192, 0.2); }
+    .text-input.correct-input { background: #d4edda; border-color: #28a745; color: #155724; }
+    .text-input.wrong-input { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+    .correct-answer-reveal { margin-top: 10px; color: #00b85c; font-weight: 800; font-size: 1rem; }
+
+    /* ACTION BTN */
+    .card-actions { display: flex; justify-content: flex-end; margin-top: 14px; }
+    .btn-check { background: var(--accent-yellow); color: #2f3542; border: none; padding: 10px 22px; border-radius: 12px; font-weight: 800; font-size: 0.95rem; cursor: pointer; box-shadow: 0 4px 0 #eccc68; transition: all 0.15s ease; opacity: 0.5; pointer-events: none; }
+    .btn-check.ready { opacity: 1; pointer-events: auto; }
+    .btn-check:active { transform: translateY(2px); box-shadow: 0 2px 0 #eccc68; }
+
+    /* EXPLANATION BOX */
+    .detailed-explanation { display: none; margin-top: 16px; background: #fcfdfe; border-left: 5px solid var(--primary); border-radius: 12px; padding: 16px; font-size: 0.95rem; line-height: 1.65; animation: fadeIn 0.3s ease; }
+    .detailed-explanation h4 { color: var(--primary); font-weight: 900; margin-bottom: 8px; display: flex; align-items: center; gap: 6px;}
+    .step-label { font-weight: 800; color: #d35400; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .shake { animation: shakeAnim 0.4s ease; }
+    @keyframes shakeAnim { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-8px); } 75% { transform: translateX(8px); } }
+    .mock-sign { display: inline-block; border: 4px solid #e74c3c; background: #ffffff; padding: 12px 20px; border-radius: 14px; font-weight: 900; color: #2c3e50; margin: 8px 0 12px; }
+
+    /* NAV & MODAL */
+    .step-nav-box { text-align: center; margin: 30px 0 20px; display: flex; justify-content: center; gap: 16px; }
+    .btn-step { background: var(--primary); color: #ffffff; padding: 14px 34px; font-size: 1.15rem; font-weight: 900; border: none; border-radius: 18px; cursor: pointer; box-shadow: 0 5px 0 #5c3b87; }
+    .btn-step.secondary { background: #747d8c; box-shadow: 0 5px 0 #4b6584; }
+    .result-modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(45, 52, 54, 0.95); backdrop-filter: blur(8px); display: none; align-items: flex-start; justify-content: center; z-index: 1000; padding: 40px 16px; overflow-y: auto; }
+    .result-card { background: #ffffff; border-radius: 28px; padding: 36px; max-width: 800px; width: 100%; box-shadow: 0 20px 50px rgba(0,0,0,0.3); border: 5px solid var(--secondary); margin-bottom: 40px; animation: popModal 0.4s ease; }
+    @keyframes popModal { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+    
+    .matrix-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 0.95rem; }
+    .matrix-table th, .matrix-table td { padding: 12px; text-align: left; border-bottom: 1px solid #f1f2f6; }
+    .matrix-table th { background: #f8fafc; color: #2d3436; font-weight: 800; }
+    .bar-wrap { width: 100%; background: #dfe4ea; height: 8px; border-radius: 4px; margin-top: 6px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 4px; }
+    .root-cause-box { background: #fff8e1; border-left: 5px solid #f39c12; padding: 20px; border-radius: 12px; margin-bottom: 24px; }
+
+    #welcome-screen { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(45,52,54,0.9); z-index: 9999; display: flex; align-items: center; justify-content: center; }
+    .welcome-card { background: #fff; padding: 40px; border-radius: 24px; text-align: center; max-width: 450px; width: 90%; border: 5px solid var(--accent-yellow); }
+    .name-input { width: 100%; padding: 14px; font-size: 1.1rem; border: 3px solid #dfe4ea; border-radius: 14px; margin-bottom: 24px; text-align: center; }
+    .btn-start { background: var(--correct); color: #fff; border: none; padding: 16px; font-size: 1.2rem; font-weight: 900; border-radius: 16px; cursor: pointer; width: 100%; box-shadow: 0 5px 0 #00994d; }
+    #confetti-canvas { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2000; }
+  </style>
+</head>
+<body>
+  <canvas id="confetti-canvas"></canvas>
+
+  <div id="welcome-screen">
+    <div class="welcome-card">
+      <h2 style="color:var(--primary); font-weight:900;">👋 WELCOME!</h2>
+      <p style="font-weight:700;">TEST FOR UNIT 1, 2, 3 - MID-TERM REVISION</p>
+      <div style="color:var(--accent-pink); font-style:italic; margin-bottom:20px;">Made by: Ms Mai Thùy</div>
+      <input type="text" id="student-name" class="name-input" placeholder="Nhập tên của bạn để bắt đầu..." autocomplete="off">
+      <button class="btn-start" onclick="startTest()">BẮT ĐẦU LÀM BÀI 🚀</button>
+    </div>
+  </div>
+
+  <header class="top-control-bar" style="display:none;" id="main-header">
+    <div class="brand-title">
+      <h1>TEST FOR UNIT 1, 2, 3 - MID-TERM REVISION</h1>
+      <span class="author">
+        <span style="color: var(--accent-pink);">Made by: Ms Mai Thùy</span> &nbsp;|&nbsp; 
+        Học sinh: <span id="display-name" style="color: var(--primary);"></span>
+      </span>
+    </div>
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tab-1" onclick="switchSection(1)">1. General & Cloze (Q1-36)</button>
+      <button class="tab-btn" id="tab-2" onclick="switchSection(2)">2. Reading (Q37-40)</button>
+      <button class="tab-btn" id="tab-3" onclick="switchSection(3)">3. Writing (Q41-50)</button>
+    </div>
+    <div class="tools-wrap">
+      <button class="btn-action" id="btn-highlight" onclick="toggleHighlight()"><span>🖍️</span> Highlighter: <span id="hl-status">OFF</span></button>
+      <div class="timer-display" id="timer-display"><span>⏱️</span> <span id="time-text">60:00</span></div>
+    </div>
+  </header>
+
+  <main class="main-wrapper" style="display:none;" id="main-content">
+    <div id="section-1" class="single-col-layout">
+      <div class="section-banner"><span>📝</span> PART 1: LANGUAGE FOCUS, SIGNS & CLOZE TEXT (Questions 1 – 36)</div>
+      <div id="questions-sec-1"></div>
+      <div class="step-nav-box"><button class="btn-step" onclick="switchSection(2)">Tiếp theo: PHẦN ĐỌC HIỂU 👉</button></div>
+    </div>
+
+    <div id="section-2" class="split-screen-layout" style="display: none;">
+      <div class="split-panel">
+        <div class="card-box">
+          <h2 style="color: var(--primary); font-weight: 900; margin-bottom: 14px;">📖 PASSAGE: THE BENEFITS OF VOLUNTARY WORK</h2>
+          <div class="passage-paragraph"><strong>Paragraph 1:</strong><br />Nowadays, volunteer work attracts a large number of attendants from different age groups because of its huge benefits. Firstly, voluntary work provides the adolescents many precious opportunities to develop social skills, foster independence and form the ability to deal with difficulties in different situations.</div>
+          <div class="passage-paragraph"><strong>Paragraph 2:</strong><br />Secondly, every member will be taught how to work in a team, the way to make conversation or the responsibility of finishing a task. The experience you gain will be valuable for your future, helping you tackle serious problems in later life.</div>
+          <div class="passage-paragraph"><strong>Paragraph 3:</strong><br />In addition, volunteer work can help us adapt to something new and make many new friends through regular activities of clubs or organizations. We can also have a chance to travel more and explore more interesting things we have not experienced before. In conclusion, it is very good to do voluntary work.</div>
+        </div>
+      </div>
+      <div class="split-panel">
+        <div id="questions-sec-2"></div>
+        <div class="step-nav-box">
+          <button class="btn-step secondary" onclick="switchSection(1)">👈 Quay lại Phần 1</button>
+          <button class="btn-step" onclick="switchSection(3)">Tiếp theo: PHẦN VIẾT 👉</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="section-3" class="single-col-layout" style="display: none;">
+      <div class="section-banner" style="background: linear-gradient(135deg, #FF85A2, #8854C0);"><span>✍️</span> PART 3: WRITING & SENTENCE TRANSFORMATION (Questions 41 – 50)</div>
+      <div id="questions-sec-3"></div>
+      <div class="step-nav-box">
+        <button class="btn-step secondary" onclick="switchSection(2)">👈 Quay lại Phần Đọc</button>
+        <button class="btn-step" style="background: var(--secondary);" onclick="submitExam()">🎉 NỘP TOÀN BỘ BÀI THI</button>
+      </div>
+    </div>
+  </main>
+
+  <div class="result-modal-overlay" id="result-modal">
+    <div class="result-card">
+      <div style="text-align: center; margin-bottom: 24px; border-bottom: 2px dashed #dfe4ea; padding-bottom: 20px;">
+        <div style="font-size: 1.4rem; font-weight: 800;">Học sinh: <span id="r-student-name" style="color: var(--primary);"></span></div>
+        <div class="result-score-big" id="result-score">0 / 50</div>
+        <div id="result-badge-wrap"></div>
+      </div>
+      <div style="font-size: 1.25rem; font-weight: 900; color: var(--secondary); margin-bottom: 14px;">📊 BÁO CÁO NĂNG LỰC CHI TIẾT (KNOWLEDGE MATRIX)</div>
+      <table class="matrix-table">
+        <thead><tr><th>Mảng Kiến Thức</th><th style="width: 80px; text-align: center;">Số câu</th><th style="width: 80px; text-align: center;">Đúng</th><th style="width: 140px;">Tỷ lệ (%)</th><th style="width: 100px;">Xếp loại</th></tr></thead>
+        <tbody id="matrix-tbody"></tbody>
+      </table>
+      <div class="root-cause-box" id="root-cause-box"></div>
+      <div style="text-align: center;"><button class="btn-action" style="padding: 14px 34px; font-size: 1.15rem; background: var(--secondary); color: #fff; border: none; box-shadow: 0 4px 0 #009688;" onclick="closeResultModal()">Xem lại chi tiết bài làm & Giải thích 🔍</button></div>
+    </div>
+  </div>
+
+  <script>
+    const AudioCtx = window.AudioContext || window.webkitAudioContext; let audioCtx = null;
+    function initAudio() { if (!audioCtx) audioCtx = new AudioCtx(); }
+    function playDing() { try { initAudio(); const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.connect(gain); gain.connect(audioCtx.destination); osc.type = 'sine'; osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.1); gain.gain.setValueAtTime(0.25, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.45); osc.start(); osc.stop(audioCtx.currentTime + 0.45); } catch (e) {} }
+    function playTeoTeo() { try { initAudio(); const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.connect(gain); gain.connect(audioCtx.destination); osc.type = 'sawtooth'; osc.frequency.setValueAtTime(320, audioCtx.currentTime); osc.frequency.setValueAtTime(240, audioCtx.currentTime + 0.15); osc.frequency.setValueAtTime(160, audioCtx.currentTime + 0.3); gain.gain.setValueAtTime(0.25, audioCtx.currentTime); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.55); osc.start(); osc.stop(audioCtx.currentTime + 0.55); } catch (e) {} }
+    function playCheer() { try { initAudio(); const notes = [523.25, 659.25, 783.99, 1046.50]; notes.forEach((freq, idx) => { const osc = audioCtx.createOscillator(); const gain = audioCtx.createGain(); osc.connect(gain); gain.connect(audioCtx.destination); osc.type = 'triangle'; osc.frequency.setValueAtTime(freq, audioCtx.currentTime + idx * 0.12); gain.gain.setValueAtTime(0.25, audioCtx.currentTime + idx * 0.12); gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + idx * 0.12 + 0.6); osc.start(audioCtx.currentTime + idx * 0.12); osc.stop(audioCtx.currentTime + idx * 0.12 + 0.6); }); } catch (e) {} }
+
+    let studentNameStr = "";
+    function startTest() {
+      const nameInput = document.getElementById('student-name').value.trim();
+      if (!nameInput) { alert("Bạn vui lòng nhập tên trước khi bắt đầu nhé!"); return; }
+      studentNameStr = nameInput;
+      document.getElementById('display-name').innerText = studentNameStr;
+      document.getElementById('welcome-screen').style.display = 'none';
+      document.getElementById('main-header').style.display = 'flex';
+      document.getElementById('main-content').style.display = 'block';
+      initAudio(); renderAllSections(); startTimer();
+    }
+
+    let isHighlightOn = false;
+    function toggleHighlight() {
+      isHighlightOn = !isHighlightOn;
+      const btn = document.getElementById('btn-highlight'); const status = document.getElementById('hl-status');
+      if (isHighlightOn) { document.body.classList.add('highlight-active'); btn.classList.add('active-tool'); status.innerText = "ON"; } 
+      else { document.body.classList.remove('highlight-active'); btn.classList.remove('active-tool'); status.innerText = "OFF"; }
+    }
+
+    function switchSection(secNum) {
+      document.querySelectorAll('.tab-btn').forEach((btn, idx) => btn.classList.toggle('active', idx + 1 === secNum));
+      document.getElementById('section-1').style.display = secNum === 1 ? 'block' : 'none';
+      document.getElementById('section-2').style.display = secNum === 2 ? 'grid' : 'none';
+      document.getElementById('section-3').style.display = secNum === 3 ? 'block' : 'none';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    let totalSeconds = 60 * 60; let timerId = null;
+    function updateTimerDisplay() {
+      const m = Math.floor(totalSeconds / 60); const s = totalSeconds % 60;
+      document.getElementById('time-text').innerText = `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+      const displayBox = document.getElementById('timer-display');
+      if (totalSeconds <= 300 && totalSeconds > 0) displayBox.classList.add('danger'); else displayBox.classList.remove('danger');
+    }
+    function startTimer() {
+      updateTimerDisplay();
+      timerId = setInterval(() => { if (totalSeconds > 0) { totalSeconds--; updateTimerDisplay(); } else { clearInterval(timerId); alert("⏰ Đã hết 60 phút làm bài! Hệ thống sẽ tiến hành nộp bài."); submitExam(); } }, 1000);
+    }
+
+    const allQuestions = [
+      // P1: NGỮ ÂM & TRỌNG ÂM
+      { id: 1, sec: 1, matrixCat: "Ngữ âm & Trọng âm", type: "choice", cat: "Pronunciation", title: "Choose the word whose underlined part is pronounced differently:", options: [{ text: "n<u>ur</u>se", correct: false }, { text: "pict<u>ur</u>e", correct: true }, { text: "s<u>ur</u>f", correct: false }, { text: "ret<u>ur</u>n", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Phân tích cách phát âm phần gạch chân của các từ.<br/><span class='step-label'>Bước 2:</span> Phiên âm từng đáp án:<br/>• nurse: /nɜːs/<br/>• picture: /ˈpɪk.tʃər/<br/>• surf: /sɜːf/<br/>• return: /rɪˈtɜːn/<br/><span class='step-label'>Bước 3:</span> Từ 'picture' có phần gạch chân phát âm là /ə/ (nguyên âm ngắn).<br/><span class='step-label'>Bước 4:</span> Các từ còn lại đều có phần gạch chân phát âm là /ɜː/ (nguyên âm dài). Do đó chọn B." },
+      { id: 2, sec: 1, matrixCat: "Ngữ âm & Trọng âm", type: "choice", cat: "Pronunciation", title: "Choose the word whose underlined part is pronounced differently:", options: [{ text: "clean<u>ed</u>", correct: false }, { text: "play<u>ed</u>", correct: false }, { text: "gain<u>ed</u>", correct: false }, { text: "cook<u>ed</u>", correct: true }], explanation: "<span class='step-label'>Bước 1:</span> Kiểm tra quy tắc phát âm đuôi -ed.<br/><span class='step-label'>Bước 2:</span> Phiên âm: cleaned /kliːnd/, played /pleɪd/, gained /ɡeɪnd/, cooked /kʊkt/.<br/><span class='step-label'>Bước 3:</span> Từ 'cooked' kết thúc bằng phụ âm vô thanh /k/ nên đuôi -ed phát âm là /t/.<br/><span class='step-label'>Bước 4:</span> Các từ còn lại kết thúc bằng âm hữu thanh nên -ed phát âm là /d/. Chọn D." },
+      { id: 3, sec: 1, matrixCat: "Ngữ âm & Trọng âm", type: "choice", cat: "Pronunciation", title: "Choose the word whose underlined part is pronounced differently:", options: [{ text: "<u>f</u>lu", correct: false }, { text: "<u>f</u>ast", correct: false }, { text: "o<u>f</u>", correct: true }, { text: "<u>f</u>eel", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Phân tích âm phụ âm 'f' trong từng từ.<br/><span class='step-label'>Bước 2:</span> Phiên âm: flu /fluː/, fast /fɑːst/, of /əv/ hoặc /ɒv/, feel /fiːl/.<br/><span class='step-label'>Bước 3:</span> Chữ 'f' trong từ 'of' là trường hợp đặc biệt, được phát âm là âm hữu thanh /v/.<br/><span class='step-label'>Bước 4:</span> Chữ 'f' trong 3 từ còn lại giữ nguyên âm vô thanh /f/. Chọn C." },
+      { id: 4, sec: 1, matrixCat: "Ngữ âm & Trọng âm", type: "choice", cat: "Stress", title: "Choose the word with different stress pattern:", options: [{ text: "benefit", correct: true }, { text: "encourage", correct: false }, { text: "donation", correct: false }, { text: "recycle", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Xác định vị trí trọng âm chính của từng từ đa âm tiết.<br/><span class='step-label'>Bước 2:</span> Phiên âm trọng âm: benefit /ˈben.ɪ.fɪt/, encourage /ɪnˈkʌr.ɪdʒ/, donation /dəʊˈneɪ.ʃən/, recycle /ˌriːˈsaɪ.kəl/.<br/><span class='step-label'>Bước 3:</span> Từ 'benefit' có trọng âm rơi vào âm tiết đầu tiên.<br/><span class='step-label'>Bước 4:</span> Các từ còn lại đều có trọng âm rơi vào âm tiết thứ 2. Chọn A." },
+      { id: 5, sec: 1, matrixCat: "Ngữ âm & Trọng âm", type: "choice", cat: "Stress", title: "Choose the word with different stress pattern:", options: [{ text: "community", correct: false }, { text: "important", correct: false }, { text: "volunteer", correct: true }, { text: "performance", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Xác định vị trí trọng âm chính của từng từ đa âm tiết.<br/><span class='step-label'>Bước 2:</span> Phiên âm trọng âm: community /kəˈmjuː.nə.ti/, important /ɪmˈpɔː.tənt/, volunteer /ˌvɒl.ənˈtɪər/, performance /pəˈfɔː.məns/.<br/><span class='step-label'>Bước 3:</span> Từ 'volunteer' có hậu tố -eer tự nhận trọng âm chính (âm tiết 3).<br/><span class='step-label'>Bước 4:</span> Các từ còn lại có trọng âm rơi vào âm tiết 2. Chọn C." },
+      { id: 6, sec: 1, matrixCat: "Ngữ âm & Trọng âm", type: "choice", cat: "Stress", title: "Choose the word with different stress pattern:", options: [{ text: "healthy", correct: false }, { text: "disease", correct: true }, { text: "sickness", correct: false }, { text: "expert", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Xác định vị trí trọng âm chính của các từ có 2 âm tiết.<br/><span class='step-label'>Bước 2:</span> Phiên âm: healthy /ˈhel.θi/, disease /dɪˈziːz/, sickness /ˈsɪk.nəs/, expert /ˈek.spɜːt/.<br/><span class='step-label'>Bước 3:</span> Từ 'disease' là danh từ nhưng có trọng âm rơi vào âm tiết thứ 2.<br/><span class='step-label'>Bước 4:</span> Các từ còn lại có trọng âm ở âm tiết đầu tiên. Chọn B." },
+      
+      // P1: NGỮ PHÁP & TỪ VỰNG
+      { id: 7, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Grammar", title: "______ you ______ to school every morning?", options: [{ text: "Does / walk", correct: false }, { text: "Do / walk", correct: true }, { text: "Will / walk", correct: false }, { text: "Are / walking", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Bạn có đi bộ đến trường mỗi buổi sáng không?\"<br/><span class='step-label'>Bước 2:</span> Phân tích đáp án: A sai trợ động từ, B đúng thì HTĐ, C thì Tương lai, D thì HTTD.<br/><span class='step-label'>Bước 3:</span> Dấu hiệu 'every morning' diễn tả thói quen -> chia thì Hiện tại đơn.<br/><span class='step-label'>Bước 4:</span> Chủ ngữ 'you' bắt buộc đi với trợ động từ 'Do' -> Do you walk. Chọn B." },
+      { id: 8, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Grammar", title: "The Japanese eat a lot of fish instead of meat ______ they stay healthier.", options: [{ text: "but", correct: false }, { text: "because", correct: false }, { text: "although", correct: false }, { text: "so", correct: true }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Người Nhật ăn nhiều cá thay vì thịt, vì vậy họ sống khỏe mạnh hơn.\"<br/><span class='step-label'>Bước 2:</span> Phân tích liên từ: but (nhưng), because (bởi vì), although (mặc dù), so (vì vậy/cho nên).<br/><span class='step-label'>Bước 3:</span> Mệnh đề sau chỉ KẾT QUẢ của hành động ăn cá ở mệnh đề trước.<br/><span class='step-label'>Bước 4:</span> Do đó sử dụng liên từ chỉ kết quả 'so'. Chọn D." },
+      { id: 9, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Vocabulary", title: "______, hats and gloves can protect sensitive skin from sunburn.", options: [{ text: "Chapped lips", correct: false }, { text: "Red spots", correct: false }, { text: "Suncream", correct: true }, { text: "Dry hair", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"[Kem chống nắng], nón và găng tay có thể bảo vệ làn da nhạy cảm khỏi bị cháy nắng.\"<br/><span class='step-label'>Bước 2:</span> Từ vựng: Chapped lips (môi nứt nẻ), Red spots (nốt đỏ), Suncream (kem chống nắng), Dry hair (tóc khô).<br/><span class='step-label'>Bước 3:</span> Vật dụng dùng để phòng tránh hiện tượng 'sunburn' (cháy nắng) là kem chống nắng.<br/><span class='step-label'>Bước 4:</span> Các đáp án A, B, D là vấn đề sức khỏe, không hợp nghĩa. Chọn C." },
+      { id: 10, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Collocation", title: "My friends and I sometimes ______ blood to help patients in hospitals.", options: [{ text: "bring", correct: false }, { text: "donate", correct: true }, { text: "take", correct: false }, { text: "make", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Tôi và bạn bè thỉnh thoảng hiến máu để giúp đỡ các bệnh nhân trong bệnh viện.\"<br/><span class='step-label'>Bước 2:</span> Nghĩa động từ: bring (mang), donate (hiến tặng/quyên góp), take (lấy), make (làm).<br/><span class='step-label'>Bước 3:</span> Cụm từ cố định (Collocation): 'donate blood' có nghĩa là hiến máu nhân đạo.<br/><span class='step-label'>Bước 4:</span> Các từ ghép khác không mang ý nghĩa hiến tặng. Chọn B." },
+      { id: 11, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Collocation", title: "Last year, our school organized a concert to ______ money for the poor.", options: [{ text: "earn", correct: false }, { text: "get", correct: false }, { text: "rise", correct: false }, { text: "raise", correct: true }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Năm ngoái, trường chúng tôi tổ chức hòa nhạc để gây quỹ tiền cho người nghèo.\"<br/><span class='step-label'>Bước 2:</span> Phân biệt: earn money (kiếm tiền), get money (nhận tiền), rise (tự dâng lên), raise money (gây quỹ tiền).<br/><span class='step-label'>Bước 3:</span> Hoạt động từ thiện luôn đi với cụm collocation 'raise money' (gây quỹ).<br/><span class='step-label'>Bước 4:</span> Chọn D." },
+      { id: 12, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Grammar", title: "Eating too much sugar is ______ to our health.", options: [{ text: "harmful", correct: true }, { text: "harmless", correct: false }, { text: "harm", correct: false }, { text: "unharmed", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Ăn quá nhiều đường thì có hại cho sức khỏe của chúng ta.\"<br/><span class='step-label'>Bước 2:</span> Từ loại: harmful (adj - có hại), harmless (adj - vô hại), harm (n/v - sự tổn hại), unharmed (adj - không bị thương).<br/><span class='step-label'>Bước 3:</span> Đứng sau to be 'is' cần một tính từ mang nghĩa tiêu cực. Cấu trúc: 'be harmful to sth' (có hại cho).<br/><span class='step-label'>Bước 4:</span> Chọn A." },
+      { id: 13, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Idiom", title: "Staying ______ shape is the most important health tip.", options: [{ text: "in", correct: true }, { text: "at", correct: false }, { text: "on", correct: false }, { text: "with", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Giữ cho vóc dáng thon gọn/khỏe mạnh là lời khuyên sức khỏe quan trọng nhất.\"<br/><span class='step-label'>Bước 2:</span> Phân tích các giới từ: in, at, on, with.<br/><span class='step-label'>Bước 3:</span> Idiom cố định: 'stay in shape' hoặc 'keep in shape' (giữ vóc dáng, giữ cơ thể khỏe mạnh).<br/><span class='step-label'>Bước 4:</span> Chỉ có giới từ 'in' ghép được thành cụm có nghĩa. Chọn A." },
+      { id: 14, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Collocation", title: "My sister eats a lot of junk food so she is putting on ______ now.", options: [{ text: "weigh", correct: false }, { text: "weight", correct: true }, { text: "weights", correct: false }, { text: "weighing", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Em gái tôi ăn rất nhiều đồ ăn vặt nên bây giờ em ấy đang bị tăng cân.\"<br/><span class='step-label'>Bước 2:</span> Phân loại: weigh (v - cân nặng), weight (n - trọng lượng/cân nặng), weights (n - quả tạ), weighing (v-ing).<br/><span class='step-label'>Bước 3:</span> Cụm từ cố định: 'put on weight' (tăng cân). Từ cần điền là danh từ không đếm được.<br/><span class='step-label'>Bước 4:</span> Chọn B." },
+      { id: 15, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Vocabulary", title: "Let's do something ______ instead of watching TV!", options: [{ text: "outdoors", correct: true }, { text: "outdoor", correct: false }, { text: "indoors", correct: false }, { text: "indoor", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Chúng ta hãy làm việc gì đó ở ngoài trời thay vì cứ xem TV mãi.\"<br/><span class='step-label'>Bước 2:</span> Phân biệt: outdoors (adv - ở ngoài trời), outdoor (adj - ngoài trời), indoors (adv), indoor (adj).<br/><span class='step-label'>Bước 3:</span> Đứng sau đại từ 'something' và bổ nghĩa cho động từ 'do' cần một trạng từ.<br/><span class='step-label'>Bước 4:</span> Để tạo sự đối lập với 'xem TV' (ở trong nhà), phải chọn trạng từ 'outdoors'. Chọn A." },
+      { id: 16, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Grammar", title: "My friends and I ______ the streets in our neighbourhood every summer when we were small.", options: [{ text: "cleaned", correct: true }, { text: "has cleaned", correct: false }, { text: "were cleaning", correct: false }, { text: "cleans", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Tôi và các bạn thường dọn dẹp đường phố mỗi mùa hè khi chúng tôi còn nhỏ.\"<br/><span class='step-label'>Bước 2:</span> Các thì: quá khứ đơn (A), hiện tại hoàn thành (B), quá khứ tiếp diễn (C), hiện tại đơn (D).<br/><span class='step-label'>Bước 3:</span> Mệnh đề chỉ thời gian 'when we were small' xác định mốc sự việc đã chấm dứt hoàn toàn trong quá khứ.<br/><span class='step-label'>Bước 4:</span> Hành động lặp lại trong quá khứ -> chia thì Quá khứ đơn 'cleaned'. Chọn A." },
+      { id: 17, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Phrasal Verb", title: "Why don't you take ______ a new hobby?", options: [{ text: "up", correct: true }, { text: "in", correct: false }, { text: "over", correct: false }, { text: "after", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Tại sao bạn không thử bắt đầu một sở thích mới nhỉ?\"<br/><span class='step-label'>Bước 2:</span> Nghĩa Phrasal verbs: take up (bắt đầu thói quen/sở thích), take in (tiếp thu/lừa gạt), take over (tiếp quản), take after (giống ai đó).<br/><span class='step-label'>Bước 3:</span> Đi kèm với danh từ 'hobby' bắt buộc phải dùng giới từ 'up'.<br/><span class='step-label'>Bước 4:</span> Chọn A." },
+      { id: 18, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Grammar", title: "My uncle ______ karate when he was young.", options: [{ text: "do", correct: false }, { text: "does", correct: false }, { text: "did", correct: true }, { text: "done", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Chú của tôi đã tập võ karate hồi chú ấy còn trẻ.\"<br/><span class='step-label'>Bước 2:</span> Động từ đi kèm võ thuật (karate, judo) là động từ 'do'.<br/><span class='step-label'>Bước 3:</span> Dấu hiệu 'when he was young' yêu cầu chia động từ ở thì Quá khứ đơn.<br/><span class='step-label'>Bước 4:</span> Quá khứ của 'do' là 'did'. Chọn C." },
+      { id: 19, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Grammar", title: "My friends and I usually donate books and ______ homeless children.", options: [{ text: "tutors", correct: false }, { text: "tutoring", correct: false }, { text: "tutor", correct: true }, { text: "tutored", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Tôi và bạn bè thường quyên góp sách và dạy kèm cho trẻ em vô gia cư.\"<br/><span class='step-label'>Bước 2:</span> Cấu trúc song hành với liên từ 'and' kết nối 2 hành động có cùng chủ ngữ.<br/><span class='step-label'>Bước 3:</span> Động từ trước 'and' là 'donate' (nguyên mẫu không to).<br/><span class='step-label'>Bước 4:</span> Động từ sau 'and' cũng phải ở dạng nguyên mẫu -> 'tutor'. Chọn C." },
+      { id: 20, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Grammar", title: "Our class ______ away warm clothes to street children two days ago.", options: [{ text: "give", correct: false }, { text: "gave", correct: true }, { text: "have given", correct: false }, { text: "will give", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Lớp chúng tôi đã đem tặng quần áo ấm cho trẻ đường phố vào 2 ngày trước.\"<br/><span class='step-label'>Bước 2:</span> Xét mốc thời gian: 'two days ago' (hai ngày trước) là dấu hiệu nhận biết của thì Quá khứ đơn.<br/><span class='step-label'>Bước 3:</span> Động từ 'give' là động từ bất quy tắc.<br/><span class='step-label'>Bước 4:</span> Dạng quá khứ V2 của 'give' là 'gave'. Chọn B." },
+      { id: 21, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Grammar", title: "Doing volunteer work can ______ you feel more confident.", options: [{ text: "help", correct: true }, { text: "force", correct: false }, { text: "bring", correct: false }, { text: "encourage", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Làm công việc tình nguyện có thể giúp bạn cảm thấy tự tin hơn.\"<br/><span class='step-label'>Bước 2:</span> Cấu trúc các động từ: help + O + V-inf, force + O + to V, encourage + O + to V.<br/><span class='step-label'>Bước 3:</span> Phía sau có động từ nguyên mẫu 'feel' (cảm thấy).<br/><span class='step-label'>Bước 4:</span> Động từ duy nhất phù hợp với cấu trúc V-inf trong 4 đáp án là 'help'. Chọn A." },
+      { id: 22, sec: 1, matrixCat: "Ngữ pháp & Từ vựng", type: "choice", cat: "Grammar", title: "We need to spend less time ______ computer games.", options: [{ text: "play", correct: false }, { text: "to play", correct: false }, { text: "playing", correct: true }, { text: "to playing", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Chúng ta cần dành ít thời gian hơn cho việc chơi trò chơi trên máy tính.\"<br/><span class='step-label'>Bước 2:</span> Các dạng thức động từ: V-inf, to V, V-ing.<br/><span class='step-label'>Bước 3:</span> Cấu trúc kinh điển: spend time + V-ing (dành thời gian làm việc gì).<br/><span class='step-label'>Bước 4:</span> Áp dụng quy tắc -> động từ chia V-ing là 'playing'. Chọn C." },
+      
+      // P1: GIAO TIẾP & BIỂN BÁO
+      { id: 23, sec: 1, matrixCat: "Giao tiếp & Biển báo", type: "choice", cat: "Communication", title: "Mi: \"Nga, what is your favourite hobby?\" - Nga: \"______\"", options: [{ text: "I love cooking", correct: true }, { text: "I often cook dinner", correct: false }, { text: "My favourite subject is Math", correct: false }, { text: "Yes, I like it", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Mi hỏi: \"Nga ơi, sở thích yêu thích của bạn là gì?\"<br/><span class='step-label'>Bước 2:</span> Các phương án trả lời: A. Mình rất thích nấu ăn, B. Mình thường nấu bữa tối, C. Môn học yêu thích là Toán, D. Có, mình thích nó.<br/><span class='step-label'>Bước 3:</span> Câu hỏi trực tiếp về sở thích 'favourite hobby' cần một danh từ hoặc cụm V-ing thể hiện đam mê.<br/><span class='step-label'>Bước 4:</span> 'I love cooking' đáp ứng hoàn hảo về mặt nội dung và ngữ pháp. Chọn A." },
+      { id: 24, sec: 1, matrixCat: "Giao tiếp & Biển báo", type: "choice", cat: "Communication", title: "Doctor: \"Good morning. What can I do for you?\" - Patient: \"Good morning. ______\"", options: [{ text: "I am fine. Thank you.", correct: false }, { text: "I have got a bad cough.", correct: true }, { text: "I feel very bored.", correct: false }, { text: "I want to know it, too.", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Bác sĩ hỏi: \"Chào buổi sáng. Tôi có thể giúp gì cho anh/chị?\"<br/><span class='step-label'>Bước 2:</span> Tình huống giao tiếp diễn ra tại phòng khám bệnh.<br/><span class='step-label'>Bước 3:</span> Bệnh nhân cần trình bày triệu chứng bệnh lý của mình.<br/><span class='step-label'>Bước 4:</span> Lời đáp 'I have got a bad cough' (Tôi đang bị ho rất nặng) là phù hợp nhất. Chọn B." },
+      { id: 25, sec: 1, matrixCat: "Giao tiếp & Biển báo", type: "choice", cat: "Communication", title: "Linda: \"I heard that you had a bad headache yesterday, do you feel better now?\" - Linh: \"______, I feel pretty good.\"", options: [{ text: "Not bad", correct: false }, { text: "Stay away from me", correct: false }, { text: "Of course", correct: false }, { text: "Thanks for asking", correct: true }], explanation: "<span class='step-label'>Bước 1:</span> Linda hỏi thăm: \"Mình nghe nói hôm qua bạn bị nhức đầu nặng, bây giờ bạn đã thấy đỡ hơn chưa?\"<br/><span class='step-label'>Bước 2:</span> Các phương án: A. Không tệ, B. Tránh xa tôi ra, C. Dĩ nhiên rồi, D. Cảm ơn bạn đã hỏi thăm.<br/><span class='step-label'>Bước 3:</span> Phép lịch sự cơ bản trong giao tiếp tiếng Anh khi nhận được lời hỏi thăm sức khỏe là nói lời cảm ơn.<br/><span class='step-label'>Bước 4:</span> Cụm từ 'Thanks for asking' cực kỳ tự nhiên và chuẩn mực. Chọn D." },
+      { id: 26, sec: 1, matrixCat: "Giao tiếp & Biển báo", type: "choice", cat: "Communication", title: "Justin: \"Send me a text message tomorrow.\" - Katie: \"______\"", options: [{ text: "It's my pleasure", correct: false }, { text: "What's your number?", correct: true }, { text: "Thank you, Justin.", correct: false }, { text: "How dare you?", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Justin đề nghị: \"Ngày mai hãy gửi tin nhắn văn bản cho mình nhé.\"<br/><span class='step-label'>Bước 2:</span> Các phương án phản hồi: A. Niềm vinh hạnh của tôi, B. Số điện thoại của bạn là gì, C. Cảm ơn bạn, D. Sao bạn dám.<br/><span class='step-label'>Bước 3:</span> Để có thể nhắn tin cho một người, điều kiện tiên quyết là phải biết số điện thoại của người đó.<br/><span class='step-label'>Bước 4:</span> Lời đáp 'What's your number?' hoàn toàn logic với ngữ cảnh. Chọn B." },
+      { id: 27, sec: 1, matrixCat: "Giao tiếp & Biển báo", type: "choice", cat: "Signs & Notices", title: `<div class="mock-sign">😷 FACE MASKS REQUIRED</div><br/>What is the meaning of the notice above?`, options: [{ text: "Only students need to wear face masks.", correct: false }, { text: "You should only wear face masks during lunchtime.", correct: false }, { text: "You must wear a face mask in this area.", correct: true }, { text: "Face masks are optional if you feel healthy.", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch biển báo: \"BẮT BUỘC ĐEO KHẨU TRANG\".<br/><span class='step-label'>Bước 2:</span> Phân tích từ khóa: 'Required' (Yêu cầu/Bắt buộc) tương đương với động từ khuyết thiếu 'must' (phải).<br/><span class='step-label'>Bước 3:</span> Phương án C: \"Bạn PHẢI đeo khẩu trang trong khu vực này\" truyền tải trọn vẹn thông điệp bắt buộc.<br/><span class='step-label'>Bước 4:</span> Biển báo không giới hạn học sinh, thời gian hay để tùy chọn (optional). Chọn C." },
+      { id: 28, sec: 1, matrixCat: "Giao tiếp & Biển báo", type: "choice", cat: "Signs & Notices", title: `<div class="mock-sign">⚠️ CHILDREN ONLY WITH PARENTS</div><br/>What does the notice mean?`, options: [{ text: "Children can enter this place alone.", correct: false }, { text: "Children can't play in this area.", correct: false }, { text: "Only children can enter this place.", correct: false }, { text: "Children can't enter this area without their parents.", correct: true }], explanation: "<span class='step-label'>Bước 1:</span> Dịch biển báo: \"TRẺ EM CHỈ ĐƯỢC VÀO KHI CÓ PHỤ HUYNH\".<br/><span class='step-label'>Bước 2:</span> Ý nghĩa thực tế: Trẻ em không được phép đi một mình vào khu vực này.<br/><span class='step-label'>Bước 3:</span> Phương án D: \"Trẻ em không thể vào khu vực này nếu không có (without) cha mẹ\" thể hiện chính xác quy định.<br/><span class='step-label'>Bước 4:</span> Các đáp án khác truyền tải sai lệch (được vào một mình, cấm chơi...). Chọn D." },
+      { id: 29, sec: 1, matrixCat: "Giao tiếp & Biển báo", type: "choice", cat: "Signs & Notices", title: `<div class="mock-sign" style="border-color:#0984e3;">ℹ️ NOTICE: KEEP AREA CLEAN</div><br/>What does the sign mean?`, options: [{ text: "You don't have to keep anything clean here.", correct: false }, { text: "You can not enter this area if it is dirty.", correct: false }, { text: "Someone comes to clean this place every day.", correct: false }, { text: "If you use this area, you must clean it.", correct: true }], explanation: "<span class='step-label'>Bước 1:</span> Dịch thông báo: \"THÔNG BÁO: HÃY GIỮ KHU VỰC SẠCH SẼ\".<br/><span class='step-label'>Bước 2:</span> Mục đích: Nhắc nhở ý thức người dùng khu vực công cộng phải dọn dẹp sau khi sử dụng.<br/><span class='step-label'>Bước 3:</span> Câu D: \"Nếu bạn dùng khu vực này, bạn phải làm sạch nó\" là cách diễn giải quy định này.<br/><span class='step-label'>Bước 4:</span> Các câu A, B, C hoàn toàn suy diễn sai lệch thực tế. Chọn D." },
+      
+      // P1: ĐỌC HIỂU - MẠCH VĂN & ĐIỀN TỪ
+      { id: 30, sec: 1, matrixCat: "Đọc hiểu - Mạch văn & Điền từ", type: "choice", cat: "Reading Ordering", title: `Put the sentences (a-c) in the correct order:<br/><strong>Topic: My Favorite Hobby</strong><br/><em>Playing the piano is my favorite hobby.</em><br/>a. I started learning how to play the piano two years ago.<br/>b. I often play the piano in my free time.<br/>c. It helps me relax and makes me happy.`, options: [{ text: "a - b - c", correct: true }, { text: "b - a - c", correct: false }, { text: "c - a - b", correct: false }, { text: "b - c - a", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu chủ đề: \"Chơi piano là sở thích yêu thích của tôi.\"<br/><span class='step-label'>Bước 2:</span> Đánh giá mạch logic: Đầu tiên giới thiệu mốc thời gian bắt đầu học (a: 2 năm trước).<br/><span class='step-label'>Bước 3:</span> Tiếp theo kể thói quen hiện tại (b: thường chơi lúc rảnh rỗi). Cuối cùng nêu cảm nhận/lợi ích đạt được (c: giúp thư giãn).<br/><span class='step-label'>Bước 4:</span> Chuỗi a-b-c tạo nên đoạn văn mượt mà và logic nhất. Chọn A." },
+      { id: 31, sec: 1, matrixCat: "Đọc hiểu - Mạch văn & Điền từ", type: "choice", cat: "Reading Ordering", title: "Choose the sentence that can end the text in Question 30 most appropriately:", options: [{ text: "My dream is to become a famous pianist one day.", correct: true }, { text: "I also like reading books in my free time.", correct: false }, { text: "I often do my homework at home.", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Phân tích mục đích của câu kết bài: Cần khép lại chủ đề đang nói (Sở thích chơi piano).<br/><span class='step-label'>Bước 2:</span> Câu A: \"Ước mơ của tôi là một ngày nào đó trở thành một nghệ sĩ piano nổi tiếng\" -> Rất hợp lý vì nó nâng tầm sở thích thành khát vọng tương lai.<br/><span class='step-label'>Bước 3:</span> Câu B: Chuyển sang chủ đề đọc sách (làm mất tập trung).<br/><span class='step-label'>Bước 4:</span> Câu C: Nói về việc làm bài tập (hoàn toàn lạc đề). Chọn A." },
+      { id: 32, sec: 1, matrixCat: "Đọc hiểu - Mạch văn & Điền từ", type: "choice", cat: "Reading Ordering", title: `Put the sentences (a-c) in the correct order:<br/><strong>Topic: Helping the Community</strong><br/><em>Community service is important.</em><br/>a. Last weekend, I joined a group of students to clean up the local park.<br/>b. We collected trash, planted trees, and painted benches to make the park more beautiful.<br/>c. I felt great to help the environment and make our community a better place.`, options: [{ text: "a - b - c", correct: true }, { text: "b - a - c", correct: false }, { text: "c - a - b", correct: false }, { text: "b - c - a", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Chủ đề: \"Phục vụ cộng đồng rất quan trọng.\"<br/><span class='step-label'>Bước 2:</span> Trình tự tường thuật chuẩn: (a) Nêu thời gian và sự kiện tham gia (Cuối tuần trước tôi đi dọn công viên).<br/><span class='step-label'>Bước 3:</span> (b) Mô tả chi tiết hành động diễn ra tại sự kiện đó (Nhặt rác, trồng cây, sơn ghế).<br/><span class='step-label'>Bước 4:</span> (c) Kết lại bằng cảm xúc và ý nghĩa của hành động (Cảm thấy tuyệt vời). Chuỗi a-b-c là hoàn hảo. Chọn A." },
+      { id: 33, sec: 1, matrixCat: "Đọc hiểu - Mạch văn & Điền từ", type: "choice", cat: "Reading Cloze", title: "Choose the best word for blank (33): <em>\"My grandparents (33) ______ a big garden...\"</em>", options: [{ text: "has", correct: false }, { text: "have", correct: true }, { text: "had", correct: false }, { text: "will have", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Ông bà tôi (có) một khu vườn lớn với nhiều loại rau củ.\"<br/><span class='step-label'>Bước 2:</span> Xác định thì và chủ ngữ: Đoạn văn mô tả sự thật hiển nhiên ở hiện tại -> Thì Hiện tại đơn.<br/><span class='step-label'>Bước 3:</span> Chủ ngữ 'My grandparents' (Ông bà) là danh từ số nhiều.<br/><span class='step-label'>Bước 4:</span> Động từ to have chia số nhiều là 'have'. Chọn B." },
+      { id: 34, sec: 1, matrixCat: "Đọc hiểu - Mạch văn & Điền từ", type: "choice", cat: "Reading Cloze", title: "Choose the best word for blank (34): <em>\"Vegetables come in different shapes, sizes, and (34) ______.\"</em>", options: [{ text: "prices", correct: false }, { text: "colour", correct: true }, { text: "weight", correct: false }, { text: "height", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Các loại rau củ có hình dạng, kích cỡ và (màu sắc) khác nhau.\"<br/><span class='step-label'>Bước 2:</span> Cấu trúc liệt kê song hành (A, B, and C) đòi hỏi các từ phải cùng trường từ vựng mô tả đặc điểm vật lý.<br/><span class='step-label'>Bước 3:</span> Ở câu tiếp theo, tác giả nhắc đến 'coloured vegetables' (rau củ có màu).<br/><span class='step-label'>Bước 4:</span> Do đó, từ cần điền phải là 'colour' (màu sắc) để tạo tính liên kết cho đoạn văn. Chọn B." },
+      { id: 35, sec: 1, matrixCat: "Đọc hiểu - Mạch văn & Điền từ", type: "choice", cat: "Reading Cloze", title: "Choose the best word for blank (35): <em>\"They grow carrots and potatoes (35) ______ the ground.\"</em>", options: [{ text: "on", correct: false }, { text: "above", correct: false }, { text: "under", correct: true }, { text: "at", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Họ trồng cà rốt và khoai tây (dưới) mặt đất.\"<br/><span class='step-label'>Bước 2:</span> Kiến thức thực tế: Cà rốt và khoai tây là những loại củ sinh trưởng và nằm bên dưới lớp đất.<br/><span class='step-label'>Bước 3:</span> Phân biệt giới từ: on (trên bề mặt), above (phía trên cao), under (bên dưới), at (tại).<br/><span class='step-label'>Bước 4:</span> Giới từ 'under' là lựa chọn duy nhất phản ánh đúng bản chất sinh học. Chọn C." },
+      { id: 36, sec: 1, matrixCat: "Đọc hiểu - Mạch văn & Điền từ", type: "choice", cat: "Reading Cloze", title: "Choose the best word for blank (36): <em>\"...good for health (36) ______ they provide a lot of natural vitamins.\"</em>", options: [{ text: "so", correct: false }, { text: "because", correct: true }, { text: "but", correct: false }, { text: "or", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu: \"Ông tôi nói rằng rau củ có màu rất tốt cho sức khỏe (bởi vì) chúng cung cấp nhiều vitamin tự nhiên.\"<br/><span class='step-label'>Bước 2:</span> Phân tích ngữ nghĩa hai mệnh đề: Mệnh đề sau giải thích lý do cho nhận định ở mệnh đề trước.<br/><span class='step-label'>Bước 3:</span> Các liên từ: so (vì vậy), because (bởi vì), but (nhưng), or (hoặc).<br/><span class='step-label'>Bước 4:</span> Để chỉ nguyên nhân, phải sử dụng liên từ 'because'. Chọn B." },
+
+      // P2: ĐỌC HIỂU VĂN BẢN (SPLIT SCREEN)
+      { id: 37, sec: 2, matrixCat: "Đọc hiểu văn bản dài", type: "choice", cat: "Reading Comprehension", title: "What is the main idea of the passage about voluntary work?", options: [{ text: "Voluntary work is only for young people.", correct: false }, { text: "Voluntary work brings huge benefits for everyone at different ages.", correct: true }, { text: "Voluntary work is difficult and boring.", correct: false }, { text: "Voluntary work is only done in clubs.", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu hỏi: \"Ý chính của đoạn văn về công việc tình nguyện là gì?\"<br/><span class='step-label'>Bước 2:</span> Phân tích câu chủ đề (đoạn 1): \"...volunteer work attracts a large number of attendants from different age groups because of its huge benefits.\" (hoạt động tình nguyện thu hút nhiều độ tuổi vì lợi ích to lớn của nó).<br/><span class='step-label'>Bước 3:</span> Xuyên suốt bài viết, tác giả liệt kê hàng loạt các lợi ích cho hiện tại và tương lai.<br/><span class='step-label'>Bước 4:</span> Phương án B tóm tắt hoàn hảo thông điệp này. Các phương án A, C, D đều chứa thông tin sai lệch. Chọn B." },
+      { id: 38, sec: 2, matrixCat: "Đọc hiểu văn bản dài", type: "choice", cat: "Reading Comprehension", title: "Which of the following is NOT true according to the passage?", options: [{ text: "Voluntary work helps people develop social skills.", correct: false }, { text: "Volunteers learn how to work in teams.", correct: false }, { text: "Voluntary work is only for adults.", correct: true }, { text: "Voluntary work can help people travel and explore.", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu hỏi: \"Điều nào sau đây là KHÔNG đúng theo nội dung đoạn văn?\"<br/><span class='step-label'>Bước 2:</span> Đối chiếu thông tin: Câu A nằm ở đoạn 1, Câu B nằm ở đoạn 2, Câu D nằm ở đoạn 3.<br/><span class='step-label'>Bước 3:</span> Câu C ghi \"Công việc tình nguyện CHỈ dành cho người lớn\". Tuy nhiên, bài viết đã đề cập đến 'adolescents' (thanh thiếu niên) và 'different age groups' (mọi độ tuổi).<br/><span class='step-label'>Bước 4:</span> Do đó, phát biểu C là hoàn toàn sai so với bài đọc. Chọn C." },
+      { id: 39, sec: 2, matrixCat: "Đọc hiểu văn bản dài", type: "choice", cat: "Reading Comprehension", title: "The word \"adolescents\" in paragraph 1 refers to:", options: [{ text: "Old people", correct: false }, { text: "Teenagers", correct: true }, { text: "Children under 5", correct: false }, { text: "Adults over 30", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu hỏi: \"Từ 'adolescents' ở đoạn 1 chỉ đối tượng nào?\"<br/><span class='step-label'>Bước 2:</span> Khảo sát từ vựng: adolescent (n) mang nghĩa là người ở tuổi vị thành niên, thanh thiếu niên (đang phát triển chuyển tiếp từ trẻ em sang người lớn).<br/><span class='step-label'>Bước 3:</span> Xét các lựa chọn: Old people (người già), Teenagers (thanh thiếu niên 13-19 tuổi), Children under 5 (trẻ em dưới 5), Adults over 30 (người lớn trên 30).<br/><span class='step-label'>Bước 4:</span> Từ đồng nghĩa chuẩn xác nhất là 'Teenagers'. Chọn B." },
+      { id: 40, sec: 2, matrixCat: "Đọc hiểu văn bản dài", type: "choice", cat: "Reading Comprehension", title: "The word \"valuable\" in paragraph 2 is OPPOSITE in meaning to:", options: [{ text: "useless", correct: true }, { text: "important", correct: false }, { text: "cheap", correct: false }, { text: "easy", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu hỏi: \"Từ 'valuable' trong đoạn 2 TRÁI NGHĨA với từ nào?\"<br/><span class='step-label'>Bước 2:</span> Định nghĩa từ gốc: valuable (adj) có nghĩa là quý giá, có giá trị to lớn, cực kỳ hữu ích.<br/><span class='step-label'>Bước 3:</span> Phân tích lựa chọn: useless (vô dụng), important (quan trọng), cheap (rẻ tiền), easy (dễ dàng).<br/><span class='step-label'>Bước 4:</span> Từ mang nghĩa đối lập trực tiếp thể hiện sự không có tác dụng là 'useless'. Chọn A." },
+
+      // P3: VIẾT & XÂY DỰNG CÂU (INPUT & MULTIPLE CHOICE)
+      { id: 41, sec: 3, matrixCat: "Viết & Xây dựng câu", type: "choice", cat: "Transformation", title: "Choose the sentence closest in meaning: <em>\"She eats fruits and veggies every day, but she keeps gaining weight.\"</em>", options: [{ text: "Although she eats fruits and veggies every day, she keeps gaining weight.", correct: true }, { text: "Although she keeps gaining weight, she eats only fast food.", correct: false }, { text: "Because she eats fruits and veggies every day, she keeps gaining weight.", correct: false }, { text: "Although she doesn't eat fruits, she still gains weight.", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu gốc: \"Cô ấy ăn trái cây và rau củ mỗi ngày, NHƯNG cô ấy vẫn tiếp tục tăng cân.\"<br/><span class='step-label'>Bước 2:</span> Công thức viết lại câu nhượng bộ: Mệnh đề 1 + but + Mệnh đề 2 = Although + Mệnh đề 1, Mệnh đề 2.<br/><span class='step-label'>Bước 3:</span> Phương án A bảo toàn 100% ngữ nghĩa: \"Mặc dù cô ấy ăn rau quả mỗi ngày, cô ấy vẫn tiếp tục tăng cân.\"<br/><span class='step-label'>Bước 4:</span> Các phương án còn lại thay đổi nghĩa (B bảo ăn fast food, C dùng Because sai logic, D bảo không ăn trái cây). Chọn A." },
+      { id: 42, sec: 3, matrixCat: "Viết & Xây dựng câu", type: "choice", cat: "Transformation", title: "Choose the sentence closest in meaning: <em>\"It's a good idea to do exercise regularly.\"</em>", options: [{ text: "You should never do exercise even if it's a good idea.", correct: false }, { text: "You should do exercise regularly.", correct: true }, { text: "You should avoid doing exercise for good health.", correct: false }, { text: "You should not do regular exercise.", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu gốc: \"Tập thể dục thường xuyên là một ý kiến hay.\"<br/><span class='step-label'>Bước 2:</span> Bản chất câu này là một lời khuyên tích cực dành cho người nghe.<br/><span class='step-label'>Bước 3:</span> Cấu trúc khuyên bảo tương đương: It's a good idea to + V-inf = You should + V-inf (Bạn nên làm gì).<br/><span class='step-label'>Bước 4:</span> Phương án B: \"You should do exercise regularly\" là câu đồng nghĩa chuẩn xác nhất. Các câu A, C, D đều mang nghĩa khuyên đừng tập thể dục. Chọn B." },
+      { id: 43, sec: 3, matrixCat: "Viết & Xây dựng câu", type: "choice", cat: "Sentence Building", title: "Build the correct sentence: <em>\"Every year/ we/collect/old/books/ clothes/help/poor/children/ mountainous areas.\"</em>", options: [{ text: "Every year, we collect old books and clothes to help poor children in mountainous areas.", correct: true }, { text: "Every year, collect we old books clothes help poor children mountainous areas.", correct: false }, { text: "We collect every year old books clothes to help children poor mountainous areas.", correct: false }, { text: "Every year, we help poor children collect old books and clothes mountainous areas.", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch mường tượng: \"Mỗi năm chúng tôi thu gom sách cũ và quần áo để giúp đỡ trẻ em nghèo ở vùng núi.\"<br/><span class='step-label'>Bước 2:</span> Phân tích ngữ pháp: Cần thêm liên từ 'and' giữa books/clothes, giới từ 'to' chỉ mục đích (để giúp), giới từ chỉ nơi chốn 'in' (ở vùng núi).<br/><span class='step-label'>Bước 3:</span> Câu hoàn chỉnh: \"Every year, we collect old books and clothes to help poor children in mountainous areas.\"<br/><span class='step-label'>Bước 4:</span> Các câu còn lại sai trật tự từ nghiêm trọng. Chọn A." },
+      { id: 44, sec: 3, matrixCat: "Viết & Xây dựng câu", type: "choice", cat: "Sentence Building", title: "Build the correct sentence: <em>\"volunteer / in/community/make/ difference.\"</em>", options: [{ text: "Volunteer in community make difference.", correct: false }, { text: "Volunteers in the community make a difference.", correct: true }, { text: "Community volunteer make difference in.", correct: false }, { text: "Make volunteer difference in community.", correct: false }], explanation: "<span class='step-label'>Bước 1:</span> Dịch ý chính: \"Các tình nguyện viên trong cộng đồng tạo nên sự khác biệt.\"<br/><span class='step-label'>Bước 2:</span> Xử lý mạo từ và số nhiều: Chủ ngữ chung chung đếm được phải để dạng số nhiều (Volunteers) và danh từ 'community' cần mạo từ xác định (the community).<br/><span class='step-label'>Bước 3:</span> Cụm từ cố định (Collocation) là 'make a difference'.<br/><span class='step-label'>Bước 4:</span> Ghép nối hoàn chỉnh: \"Volunteers in the community make a difference.\" Chọn B." },
+      
+      { id: 45, sec: 3, matrixCat: "Viết & Xây dựng câu", type: "input", cat: "Sentence Building", title: "Complete the sentence: <em>\"Do/ exercise/ regularly/ help/ you/ stay/ healthy.\"</em>", correctAnswers: ["Doing exercise regularly helps you stay healthy"], explanation: "<span class='step-label'>Bước 1:</span> Động từ đứng đầu câu đóng vai trò làm chủ ngữ phải chuyển thành Danh động từ (Gerund) bằng cách thêm đuôi -ing: 'Doing exercise regularly'.<br/><span class='step-label'>Bước 2:</span> Cụm danh động từ này được tính là CHỦ NGỮ SỐ ÍT.<br/><span class='step-label'>Bước 3:</span> Động từ chính 'help' chia ở thì Hiện tại đơn theo chủ ngữ số ít phải thêm 's': 'helps'.<br/><span class='step-label'>Bước 4:</span> Câu hoàn chỉnh: \"Doing exercise regularly helps you stay healthy\"." },
+      { id: 46, sec: 3, matrixCat: "Viết & Xây dựng câu", type: "input", cat: "Sentence Building", title: "Complete the sentence: <em>\"She/ enjoy/ read/ books.\"</em>", correctAnswers: ["She enjoys reading books"], explanation: "<span class='step-label'>Bước 1:</span> Chủ ngữ 'She' ở thì Hiện tại đơn yêu cầu động từ 'enjoy' phải thêm 's' -> 'enjoys'.<br/><span class='step-label'>Bước 2:</span> Áp dụng cấu trúc ngữ pháp chỉ sở thích: Động từ theo ngay sau 'enjoy' phải ở dạng V-ing.<br/><span class='step-label'>Bước 3:</span> Động từ 'read' chuyển thành 'reading'.<br/><span class='step-label'>Bước 4:</span> Câu hoàn chỉnh: \"She enjoys reading books\"." },
+      { id: 47, sec: 3, matrixCat: "Viết & Xây dựng câu", type: "input", cat: "Sentence Building", title: "Complete the sentence: <em>\"She/ start/ the hobby/ when/ she/ 6.\"</em>", correctAnswers: ["She started the hobby when she was 6"], explanation: "<span class='step-label'>Bước 1:</span> Mệnh đề 'when she 6' chỉ mốc thời gian cụ thể trong quá khứ (khi cô ấy 6 tuổi). Cần bổ sung động từ to be quá khứ 'was'.<br/><span class='step-label'>Bước 2:</span> Vì hành động thuộc về quá khứ, vế đầu tiên phải chia thì Quá khứ đơn đồng nhất.<br/><span class='step-label'>Bước 3:</span> Động từ 'start' chia quá khứ có quy tắc là 'started'.<br/><span class='step-label'>Bước 4:</span> Câu hoàn chỉnh: \"She started the hobby when she was 6\"." },
+      { id: 48, sec: 3, matrixCat: "Viết & Xây dựng câu", type: "input", cat: "Transformation", title: "Complete the second sentence using the word in brackets: <em>\"She loves collecting old comic books. (fond)\"</em>", correctAnswers: ["She is fond of collecting old comic books"], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu gốc: \"Cô ấy rất thích sưu tầm truyện tranh cũ.\"<br/><span class='step-label'>Bước 2:</span> Sử dụng từ khóa gợi ý 'fond'. Cấu trúc diễn tả sự đam mê/thích thú tương đương là 'be fond of + V-ing'.<br/><span class='step-label'>Bước 3:</span> Chủ ngữ 'She' đi kèm to be 'is' -> 'is fond of'.<br/><span class='step-label'>Bước 4:</span> Giữ nguyên vế sau. Câu hoàn chỉnh: \"She is fond of collecting old comic books\"." },
+      { id: 49, sec: 3, matrixCat: "Viết & Xây dựng câu", type: "input", cat: "Transformation", title: "Complete the second sentence using the word in brackets: <em>\"There are over two hundred stamps in Nam's collection. (has)\"</em>", correctAnswers: ["Nam has over two hundred stamps in his collection"], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu gốc: \"Có hơn hai trăm con tem trong bộ sưu tập của Nam.\"<br/><span class='step-label'>Bước 2:</span> Cấu trúc chuyển đổi sở hữu kinh điển: Đổi từ \"Có [vật] trong của [Người]\" sang \"[Người] sở hữu [vật] trong của anh ấy/cô ấy\".<br/><span class='step-label'>Bước 3:</span> Đưa 'Nam' lên làm chủ ngữ số ít đi với động từ 'has'. Tính từ sở hữu tương ứng với Nam là 'his'.<br/><span class='step-label'>Bước 4:</span> Câu hoàn chỉnh: \"Nam has over two hundred stamps in his collection\"." },
+      { id: 50, sec: 3, matrixCat: "Viết & Xây dựng câu", type: "input", cat: "Transformation", title: "Rewrite without changing meaning: <em>\"My sister enjoys arranging flowers.\" => My sister's hobby... </em>", correctAnswers: ["My sister's hobby is arranging flowers"], explanation: "<span class='step-label'>Bước 1:</span> Dịch câu gốc: \"Chị gái tôi thích cắm hoa.\"<br/><span class='step-label'>Bước 2:</span> Cấu trúc chuyển đổi câu mô tả sở thích: S + enjoy/like + V-ing  =  S's hobby is + V-ing.<br/><span class='step-label'>Bước 3:</span> Cụm \"My sister's hobby\" đóng vai trò chủ ngữ số ít nên cần động từ to be 'is'.<br/><span class='step-label'>Bước 4:</span> Theo sau đó là danh động từ chỉ hoạt động. Câu hoàn chỉnh: \"My sister's hobby is arranging flowers\"." }
+    ];
+
+    // --- LOGIC TRỘN VÀ HIỂN THỊ CÂU HỎI ---
+    function shuffle(array) { const arr = [...array]; for (let i = arr.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [arr[i], arr[j]] = [arr[j], arr[i]]; } return arr; }
+    const userState = {};
+
+    function renderAllSections() {
+      const sec1 = document.getElementById('questions-sec-1');
+      const sec2 = document.getElementById('questions-sec-2');
+      const sec3 = document.getElementById('questions-sec-3');
+      const letters = ['A', 'B', 'C', 'D'];
+
+      allQuestions.forEach(q => {
+        if (q.id === 33) {
+          const clozeBlock = document.createElement('div');
+          clozeBlock.className = 'passage-paragraph'; clozeBlock.style.margin = '30px 0 20px';
+          clozeBlock.innerHTML = `<h3 style="color: var(--secondary); font-weight: 900; margin-bottom: 8px;">🌱 CLOZE TEXT: MY GRANDPARENTS' GARDEN</h3>
+            My grandparents (33) ______ a big garden with a lot of vegetables. Vegetables come in different shapes, sizes, and (34) ______. They grow carrots and potatoes (35) ______ the ground. My grandfather says that coloured vegetables are very good for health (36) ______ they provide a lot of natural vitamins.`;
+          sec1.appendChild(clozeBlock);
+        }
+
+        const card = document.createElement('div'); card.className = 'q-card'; card.id = `q-card-${q.id}`;
+        let interactHtml = '';
+        if (q.type === 'choice') {
+          const shuffledOpts = shuffle(q.options); q._shuffled = shuffledOpts;
+          let optsHtml = '';
+          shuffledOpts.forEach((opt, idx) => {
+            optsHtml += `<button type="button" class="opt-btn" id="opt-${q.id}-${idx}" onclick="selectOption(${q.id}, ${idx})">
+              <span class="opt-letter">${letters[idx]}</span><span class="opt-content">${opt.text}</span></button>`;
+          });
+          interactHtml = `<div class="options-list">${optsHtml}</div>`;
+        } else {
+          interactHtml = `<input type="text" class="text-input" id="input-${q.id}" placeholder="Gõ câu trả lời của bạn vào đây..." oninput="enableInputCheck(${q.id}, this.value)" autocomplete="off">`;
+        }
+
+        card.innerHTML = `
+          <div class="q-meta"><span class="q-badge">Question ${q.id}</span><span class="q-cat">${q.cat}</span></div>
+          <div class="q-title">${q.title}</div>
+          ${interactHtml}
+          <div class="card-actions"><button type="button" class="btn-check" id="btn-check-${q.id}" onclick="checkAnswer(${q.id})">🔍 Check Answer</button></div>
+          <div class="detailed-explanation" id="exp-${q.id}"><h4>💡 Giải thích 4 bước cực chi tiết:</h4><div>${q.explanation}</div></div>
+        `;
+
+        if (q.sec === 1) sec1.appendChild(card);
+        else if (q.sec === 2) sec2.appendChild(card);
+        else if (q.sec === 3) sec3.appendChild(card);
+      });
+    }
+
+    // --- INTERACTION & KIỂM TRA ĐÁP ÁN TỪNG CÂU ---
+    function selectOption(qId, idx) {
+      if (userState[qId] && userState[qId].checked) return;
+      userState[qId] = userState[qId] || {}; userState[qId].selectedIdx = idx;
+      const q = allQuestions.find(item => item.id === qId);
+      q._shuffled.forEach((_, i) => {
+        const btn = document.getElementById(`opt-${qId}-${i}`);
+        if (i === idx) btn.classList.add('selected'); else btn.classList.remove('selected');
+      });
+      document.getElementById(`btn-check-${qId}`).classList.add('ready');
+    }
+
+    function enableInputCheck(qId, val) {
+      if (userState[qId] && userState[qId].checked) return;
+      const btn = document.getElementById(`btn-check-${qId}`);
+      if (val.trim().length > 0) btn.classList.add('ready'); else btn.classList.remove('ready');
+    }
+
+    function checkAnswer(qId) {
+      if (userState[qId] && userState[qId].checked) return;
+      const q = allQuestions.find(item => item.id === qId);
+      userState[qId] = userState[qId] || {}; userState[qId].checked = true; initAudio();
+      const card = document.getElementById(`q-card-${qId}`); let isCorrect = false;
+
+      if (q.type === 'choice') {
+        const selectedIdx = userState[qId].selectedIdx; const selectedOpt = q._shuffled[selectedIdx];
+        isCorrect = selectedOpt.correct; userState[qId].isCorrect = isCorrect;
+        q._shuffled.forEach((opt, idx) => {
+          const btn = document.getElementById(`opt-${qId}-${idx}`);
+          btn.classList.add('locked'); btn.classList.remove('selected');
+          if (opt.correct) btn.classList.add('correct-choice');
+          else if (idx === selectedIdx && !opt.correct) btn.classList.add('wrong-choice');
+        });
+      } else {
+        const inputEl = document.getElementById(`input-${qId}`);
+        const userVal = inputEl.value.trim().replace(/\s+/g, ' ').toLowerCase().replace(/\.$/, '');
+        isCorrect = q.correctAnswers.some(ans => ans.toLowerCase().replace(/\.$/, '') === userVal);
+        userState[qId].isCorrect = isCorrect; inputEl.readOnly = true;
+
+        if (isCorrect) { inputEl.classList.add('correct-input'); } 
+        else {
+          inputEl.classList.add('wrong-input');
+          const reveal = document.createElement('div'); reveal.className = 'correct-answer-reveal';
+          reveal.innerHTML = `✅ Đáp án đúng chuẩn phải là: ${q.correctAnswers[0]}`;
+          inputEl.parentElement.insertBefore(reveal, inputEl.nextSibling);
+        }
+      }
+
+      if (isCorrect) { playDing(); triggerConfetti(0.2); } 
+      else { playTeoTeo(); card.classList.add('shake'); setTimeout(() => card.classList.remove('shake'), 450); }
+
+      document.getElementById(`exp-${qId}`).style.display = 'block';
+      document.getElementById(`btn-check-${qId}`).style.display = 'none';
+    }
+
+    // --- SUBMIT EXAM & GENERATE MATRIX REPORT ---
+    function submitExam() {
+      initAudio(); clearInterval(timerId); let correctCount = 0; const matrixData = {};
+      allQuestions.forEach(q => { if(!matrixData[q.matrixCat]) matrixData[q.matrixCat] = { total: 0, correct: 0 }; matrixData[q.matrixCat].total++; });
+
+      allQuestions.forEach(q => {
+        if (!userState[q.id] || !userState[q.id].checked) {
+          userState[q.id] = userState[q.id] || {}; userState[q.id].checked = true; userState[q.id].isCorrect = false;
+          if(q.type === 'choice') {
+            userState[q.id].selectedIdx = userState[q.id].selectedIdx || 0; 
+            q._shuffled.forEach((opt, idx) => { const btn = document.getElementById(`opt-${q.id}-${idx}`); btn.classList.add('locked'); btn.classList.remove('selected'); if (opt.correct) btn.classList.add('correct-choice'); });
+          } else {
+            const inputEl = document.getElementById(`input-${q.id}`); inputEl.readOnly = true; inputEl.classList.add('wrong-input');
+            const reveal = document.createElement('div'); reveal.className = 'correct-answer-reveal'; reveal.innerHTML = `✅ Đáp án bị bỏ lỡ: ${q.correctAnswers[0]}`;
+            inputEl.parentElement.insertBefore(reveal, inputEl.nextSibling);
+          }
+          document.getElementById(`exp-${q.id}`).style.display = 'block'; const btnCheck = document.getElementById(`btn-check-${q.id}`); if (btnCheck) btnCheck.style.display = 'none';
+        } else {
+          if (userState[q.id].isCorrect) { correctCount++; matrixData[q.matrixCat].correct++; }
+        }
+      });
+
+      const total = allQuestions.length; const pct = Math.round((correctCount / total) * 100);
+      document.getElementById('r-student-name').innerText = studentNameStr;
+      document.getElementById('result-score').innerText = `${correctCount} / ${total} (${pct}%)`;
+      const badgeWrap = document.getElementById('result-badge-wrap');
+
+      if (pct >= 80) { badgeWrap.innerHTML = `<span class="result-eval-badge badge-super">🌟 Xếp loại: MASTERED (Khá/Giỏi)</span>`; } 
+      else if (pct >= 50) { badgeWrap.innerHTML = `<span class="result-eval-badge badge-good">👍 Xếp loại: NEEDS PRACTICE (Trung bình)</span>`; } 
+      else { badgeWrap.innerHTML = `<span class="result-eval-badge badge-try">⚠️ Xếp loại: WEAKNESS (Yếu)</span>`; }
+
+      const tbody = document.getElementById('matrix-tbody'); tbody.innerHTML = ""; let weakestCat = null; let minPct = 101;
+      for (const [catName, data] of Object.entries(matrixData)) {
+        const catPct = Math.round((data.correct / data.total) * 100);
+        if (catPct < minPct) { minPct = catPct; weakestCat = { name: catName, correct: data.correct, total: data.total, pct: catPct }; }
+        let rText = ""; let rColor = "";
+        if (catPct >= 80) { rText = "Tốt (Good)"; rColor = "#00D26A"; } else if (catPct >= 50) { rText = "Khá (Fair)"; rColor = "#f39c12"; } else { rText = "Yếu (Weak)"; rColor = "#FF4757"; }
+        tbody.innerHTML += `<tr><td><strong>${catName}</strong></td><td style="text-align:center;">${data.total}</td><td style="text-align:center;">${data.correct}</td><td><span style="font-weight:900;">${catPct}%</span><div class="bar-wrap"><div class="bar-fill" style="width: ${catPct}%; background: ${rColor};"></div></div></td><td style="color: ${rColor}; font-weight: 800;">${rText}</td></tr>`;
+      }
+
+      const rootBox = document.getElementById('root-cause-box'); let adviceText = "";
+      if (weakestCat.name === "Ngữ âm & Trọng âm") { adviceText = `Cô thấy phần <strong>${weakestCat.name}</strong> của em đang bị hổng (chỉ đạt ${weakestCat.pct}%). Em hãy ôn kỹ lại quy tắc phát âm đuôi <i>-ed</i> và cách đánh trọng âm đối với danh từ/động từ 2, 3 âm tiết nhé. Chăm chỉ tra từ điển và đọc to từ vựng mỗi ngày là bí quyết đấy!`; } 
+      else if (weakestCat.name === "Ngữ pháp & Từ vựng") { adviceText = `Mảng <strong>${weakestCat.name}</strong> đang là rào cản lớn nhất của em lúc này. Em cần mở lại sách Unit 1, 2, 3 để học thuộc các cụm từ (collocations) như <i>donate blood, put on weight</i> và phân biệt cách dùng thì Quá khứ đơn, Hiện tại đơn nhé.`; } 
+      else if (weakestCat.name === "Giao tiếp & Biển báo") { adviceText = `Phần <strong>${weakestCat.name}</strong> của em hơi thấp (${weakestCat.pct}%). Đây là dạng bài ăn điểm dễ nhất! Em hãy chú ý ngữ cảnh hỏi - đáp trong hội thoại và dịch cẩn thận các từ khóa trên biển báo như <i>required, only</i> nha.`; } 
+      else if (weakestCat.name.includes("Đọc hiểu")) { adviceText = `Kỹ năng <strong>${weakestCat.name}</strong> của em cần được trau dồi thêm. Khi làm bài, em đừng vội chọn ngay mà hãy tìm từ khóa trong câu hỏi, đối chiếu lên đoạn văn để tìm dẫn chứng. Với bài sắp xếp câu, hãy đọc kỹ từ nối và logic thời gian nhé!`; } 
+      else if (weakestCat.name === "Viết & Xây dựng câu") { adviceText = `Cô thấy em đang gặp khó khăn ở phần <strong>${weakestCat.name}</strong>. Việc tự viết câu đòi hỏi em phải nắm cực chắc cấu trúc câu (Ví dụ: <i>enjoy + V-ing, It's a good idea to V = You should V</i>). Đừng quên thêm "s" hoặc "es" cho động từ khi chủ ngữ số ít nhé!`; }
+
+      rootBox.innerHTML = `<h3>🔍 Phân tích nguyên nhân gốc rễ (Root-Cause Analysis)</h3><p>Mảng kỹ năng yếu nhất: <strong>${weakestCat.name}</strong></p><p>💬 <strong>Lời khuyên từ giáo viên:</strong> ${adviceText}</p>`;
+      document.getElementById('result-modal').style.display = 'flex'; playCheer(); triggerConfetti(1.5);
+    }
+    function closeResultModal() { document.getElementById('result-modal').style.display = 'none'; window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  </script>
+</body>
+</html>
